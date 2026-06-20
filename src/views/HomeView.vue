@@ -63,7 +63,7 @@ onMounted(() => {
     </section>
 
     <!-- 服务分类 -->
-    <BaseSection title="服务分类" subtitle="为您的宠物提供全方位服务">
+    <BaseSection style="margin-top: 32px;">
       <div class="category-grid">
         <div
           v-for="cat in categories.slice(1)"
