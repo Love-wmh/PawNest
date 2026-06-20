@@ -73,7 +73,11 @@ onMounted(() => {
           @click="setCategory(cat.key)"
         >
           <span class="category-icon">
-            {{ cat.key === 'food' ? '🍖' : cat.key === 'toy' ? '🎾' : cat.key === 'nest' ? '🏠' : cat.key === 'accessory' ? '🎀' : '✂️' }}
+            <el-icon v-if="cat.key === 'food'" :size="32"><Food /></el-icon>
+            <el-icon v-else-if="cat.key === 'toy'" :size="32"><Baseball /></el-icon>
+            <el-icon v-else-if="cat.key === 'nest'" :size="32"><House /></el-icon>
+            <el-icon v-else-if="cat.key === 'accessory'" :size="32"><Present /></el-icon>
+            <el-icon v-else :size="32"><Scissor /></el-icon>
           </span>
           <span class="category-label">{{ cat.label }}</span>
         </div>

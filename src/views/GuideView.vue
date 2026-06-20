@@ -20,11 +20,11 @@ const isActive = (path: string) => {
       <aside class="guide-sidebar">
         <nav class="guide-nav">
           <RouterLink to="/guide/care" :class="{ active: isActive('/care') }">
-            <span class="nav-icon">🏥</span>
+            <el-icon class="nav-icon" :size="20"><FirstAidKit /></el-icon>
             <span>护理指南</span>
           </RouterLink>
           <RouterLink to="/guide/food" :class="{ active: isActive('/food') }">
-            <span class="nav-icon">🍖</span>
+            <el-icon class="nav-icon" :size="20"><Bowl /></el-icon>
             <span>饮食建议</span>
           </RouterLink>
         </nav>

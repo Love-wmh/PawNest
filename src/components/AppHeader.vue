@@ -15,7 +15,7 @@ const isActive = (path: string) => {
   <header class="app-header">
     <div class="header-container">
       <RouterLink to="/home" class="logo">
-        <span class="logo-icon">🐾</span>
+        <el-icon :size="28"><Star /></el-icon>
         <span class="logo-text">宠爱生活馆</span>
       </RouterLink>
       <nav class="nav-menu">
@@ -62,9 +62,6 @@ const isActive = (path: string) => {
 }
 .logo:hover {
   opacity: 0.8;
-}
-.logo-icon {
-  font-size: 28px;
 }
 .nav-menu {
   display: flex;

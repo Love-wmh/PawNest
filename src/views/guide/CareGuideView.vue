@@ -4,37 +4,37 @@ import BaseSection from '@/components/BaseSection.vue'
 
 const careTips = [
   {
-    icon: '🛁',
+    iconName: 'Watermelon',
     title: '定期洗澡',
     desc: '建议每1-2周为宠物洗澡一次，使用宠物专用沐浴露，水温控制在38℃左右。',
     highlight: true
   },
   {
-    icon: '🪮',
+    iconName: 'Brush',
     title: '毛发护理',
     desc: '每天梳理宠物毛发，防止打结，促进血液循环，保持毛发光泽。',
     highlight: false
   },
   {
-    icon: '🦷',
+    iconName: 'MagicStick',
     title: '口腔清洁',
     desc: '每周为宠物刷牙2-3次，使用宠物专用牙膏，预防牙结石和口臭。',
     highlight: false
   },
   {
-    icon: '💉',
+    iconName: 'FirstAidKit',
     title: '定期疫苗',
     desc: '按照兽医建议定期接种疫苗，做好驱虫工作，预防传染病。',
     highlight: true
   },
   {
-    icon: '🏃',
+    iconName: 'Bicycle',
     title: '适量运动',
     desc: '每天保证宠物有足够的运动时间，增强体质，保持心理健康。',
     highlight: false
   },
   {
-    icon: '😴',
+    iconName: 'MoonNight',
     title: '充足睡眠',
     desc: '为宠物准备舒适的休息场所，保证每天12-14小时的睡眠时间。',
     highlight: false
@@ -56,7 +56,7 @@ onMounted(() => {
           class="tip-card"
           :class="{ 'tip-highlight': tip.highlight }"
         >
-          <div class="tip-icon">{{ tip.icon }}</div>
+          <el-icon class="tip-icon" :size="40"><component :is="tip.iconName" /></el-icon>
           <h3 class="tip-title" v-highlight="tip.highlight">{{ tip.title }}</h3>
           <p class="tip-desc">{{ tip.desc }}</p>
         </div>

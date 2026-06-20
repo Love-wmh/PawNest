@@ -24,28 +24,28 @@ onMounted(() => {
         <p class="info-desc">为您的爱宠预约专业贴心的服务</p>
         <div class="info-features">
           <div class="feature-item">
-            <span class="feature-icon">✂️</span>
+            <el-icon class="feature-icon" :size="28"><Scissor /></el-icon>
             <div>
               <h4>宠物洗护</h4>
               <p>专业清洁护理，让爱宠焕然一新</p>
             </div>
           </div>
           <div class="feature-item">
-            <span class="feature-icon">🎀</span>
+            <el-icon class="feature-icon" :size="28"><Present /></el-icon>
             <div>
               <h4>宠物美容</h4>
               <p>时尚造型设计，展现宠物魅力</p>
             </div>
           </div>
           <div class="feature-item">
-            <span class="feature-icon">🏠</span>
+            <el-icon class="feature-icon" :size="28"><House /></el-icon>
             <div>
               <h4>宠物寄养</h4>
               <p>24小时贴心照料，安心出行</p>
             </div>
           </div>
           <div class="feature-item">
-            <span class="feature-icon">🏥</span>
+            <el-icon class="feature-icon" :size="28"><FirstAidKit /></el-icon>
             <div>
               <h4>健康咨询</h4>
               <p>专业兽医在线解答健康问题</p>

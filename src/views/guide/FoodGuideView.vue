@@ -4,37 +4,37 @@ import BaseSection from '@/components/BaseSection.vue'
 
 const foodTips = [
   {
-    icon: '🥩',
+    iconName: 'Apple',
     title: '优质蛋白',
     desc: '选择高蛋白、低脂肪的肉类，如鸡肉、鱼肉，为宠物提供充足能量。',
     highlight: true
   },
   {
-    icon: '🥬',
+    iconName: 'Cherry',
     title: '适量蔬菜',
     desc: '适当添加胡萝卜、南瓜等蔬菜，补充维生素和膳食纤维。',
     highlight: false
   },
   {
-    icon: '💧',
+    iconName: 'DrinkingWater',
     title: '充足饮水',
     desc: '保证宠物随时有新鲜干净的饮用水，每天更换水源。',
     highlight: true
   },
   {
-    icon: '🚫',
+    iconName: 'CircleCloseFilled',
     title: '禁忌食物',
     desc: '避免喂食巧克力、葡萄、洋葱、大蒜等对宠物有害的食物。',
     highlight: true
   },
   {
-    icon: '⏰',
+    iconName: 'Timer',
     title: '定时定量',
     desc: '建立规律的喂食时间，成年宠物每天喂食1-2次，避免过量。',
     highlight: false
   },
   {
-    icon: '🔄',
+    iconName: 'Refresh',
     title: '换粮过渡',
     desc: '更换粮食时，采用7天过渡法，逐步混合新旧粮食，避免肠胃不适。',
     highlight: false
@@ -44,7 +44,7 @@ const foodTips = [
 const petFoodGuide = [
   {
     pet: '猫咪',
-    icon: '🐱',
+    iconName: 'Cat',
     tips: [
       '选择高蛋白猫粮，满足肉食需求',
       '适当补充牛磺酸，保护视力',
@@ -54,7 +54,7 @@ const petFoodGuide = [
   },
   {
     pet: '狗狗',
-    icon: '🐶',
+    iconName: 'Dog',
     tips: [
       '选择营养均衡的狗粮',
       '适当补充钙质，保护关节',
@@ -79,7 +79,7 @@ onMounted(() => {
           class="tip-card"
           :class="{ 'tip-highlight': tip.highlight }"
         >
-          <div class="tip-icon">{{ tip.icon }}</div>
+          <el-icon class="tip-icon" :size="40"><component :is="tip.iconName" /></el-icon>
           <h3 class="tip-title" v-highlight="tip.highlight">{{ tip.title }}</h3>
           <p class="tip-desc">{{ tip.desc }}</p>
         </div>
@@ -90,7 +90,7 @@ onMounted(() => {
       <div class="pet-guide-grid">
         <div v-for="guide in petFoodGuide" :key="guide.pet" class="pet-guide-card">
           <div class="pet-header">
-            <span class="pet-icon">{{ guide.icon }}</span>
+            <el-icon class="pet-icon" :size="36"><component :is="guide.iconName" /></el-icon>
             <h3>{{ guide.pet }}</h3>
           </div>
           <ul class="pet-tips">
@@ -106,21 +106,21 @@ onMounted(() => {
     <BaseSection title="饮食注意事项">
       <div class="warning-list">
         <div class="warning-item warning-danger">
-          <span class="warning-icon">⚠️</span>
+          <el-icon class="warning-icon" :size="28"><WarningFilled /></el-icon>
           <div>
             <h4>危险食物</h4>
             <p>巧克力、葡萄、洋葱、大蒜、木糖醇等对宠物有毒，严禁喂食！</p>
           </div>
         </div>
         <div class="warning-item warning-warning">
-          <span class="warning-icon">💡</span>
+          <el-icon class="warning-icon" :size="28"><Lightbulb /></el-icon>
           <div>
             <h4>人类食物</h4>
             <p>避免喂食高盐、高油、辛辣的人类食物，容易导致宠物肠胃问题。</p>
           </div>
         </div>
         <div class="warning-item warning-info">
-          <span class="warning-icon">ℹ️</span>
+          <el-icon class="warning-icon" :size="28"><InfoFilled /></el-icon>
           <div>
             <h4>特殊需求</h4>
             <p>幼宠、老年宠物和怀孕宠物有特殊营养需求，请咨询兽医选择合适粮食。</p>
