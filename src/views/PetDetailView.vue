@@ -124,11 +124,12 @@ onMounted(() => {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 40px;
-  background: #fff;
-  border-radius: 20px;
+  background: hsl(var(--card));
+  border-radius: var(--radius);
   overflow: hidden;
-  border: 1px solid var(--color-border);
+  border: 1px solid hsl(var(--border));
   margin-bottom: 48px;
+  box-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.05);
 }
 
 .detail-image {
@@ -145,12 +146,13 @@ onMounted(() => {
   position: absolute;
   top: 20px;
   right: 20px;
-  background: var(--color-primary);
-  color: #fff;
+  background: hsl(var(--primary));
+  color: hsl(var(--primary-foreground));
   padding: 6px 16px;
-  border-radius: 20px;
+  border-radius: calc(var(--radius) - 2px);
   font-size: 14px;
   font-weight: 600;
+  box-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.05);
 }
 
 .detail-info {
@@ -162,7 +164,7 @@ onMounted(() => {
 .detail-title {
   font-size: 32px;
   font-weight: 700;
-  color: var(--color-text);
+  color: hsl(var(--foreground));
   margin-bottom: 16px;
 }
 .detail-tags {
@@ -174,7 +176,7 @@ onMounted(() => {
 .detail-desc {
   font-size: 16px;
   line-height: 1.8;
-  color: #666;
+  color: hsl(var(--muted-foreground));
   margin-bottom: 24px;
 }
 .detail-price {
@@ -185,12 +187,12 @@ onMounted(() => {
 }
 .price-label {
   font-size: 14px;
-  color: #888;
+  color: hsl(var(--muted-foreground));
 }
 .price-value {
   font-size: 36px;
   font-weight: 700;
-  color: var(--color-accent);
+  color: hsl(var(--accent));
 }
 .detail-actions {
   display: flex;

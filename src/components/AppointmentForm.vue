@@ -144,20 +144,21 @@ export default { name: 'AppointmentForm' }
   width: 100%;
 }
 .form-card {
-  background: #fff;
-  border-radius: 16px;
+  background: hsl(var(--card));
+  border-radius: var(--radius);
   padding: 32px;
-  border: 1px solid var(--color-border);
+  border: 1px solid hsl(var(--border));
+  box-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.05);
 }
 .form-title {
   font-size: 22px;
   font-weight: 700;
-  color: var(--color-text);
+  color: hsl(var(--foreground));
   margin-bottom: 6px;
 }
 .form-desc {
   font-size: 14px;
-  color: #888;
+  color: hsl(var(--muted-foreground));
   margin-bottom: 24px;
 }
 .submit-btn {
@@ -165,11 +166,13 @@ export default { name: 'AppointmentForm' }
   height: 44px;
   font-size: 16px;
   font-weight: 600;
-  background: var(--color-primary);
-  border-color: var(--color-primary);
-  border-radius: 12px;
+  background: hsl(var(--primary));
+  border-color: hsl(var(--primary));
+  border-radius: calc(var(--radius) - 2px);
+  color: hsl(var(--primary-foreground));
 }
 .submit-btn:hover {
-  opacity: 0.9;
+  background: hsl(var(--primary) / 0.9);
+  border-color: hsl(var(--primary) / 0.9);
 }
 </style>

@@ -9,7 +9,7 @@ import router from './router'
 import { vHighlight } from './directives/highlight'
 
 import './assets/base.css'
-import './assets/pet-theme.css'
+import './assets/shadcn-theme.css'
 
 const app = createApp(App)
 

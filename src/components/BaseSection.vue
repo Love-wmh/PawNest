@@ -30,12 +30,12 @@ defineProps<{
 .section-title {
   font-size: 28px;
   font-weight: 700;
-  color: var(--color-text);
+  color: hsl(var(--foreground));
   margin-bottom: 8px;
 }
 .section-subtitle {
   font-size: 15px;
-  color: #888;
+  color: hsl(var(--muted-foreground));
 }
 .section-content {
   max-width: 1200px;

@@ -129,10 +129,10 @@ onMounted(() => {
 
 /* Banner */
 .hero-banner {
-  background: linear-gradient(135deg, var(--color-primary) 0%, #4db88a 100%);
+  background: hsl(var(--primary));
   padding: 80px 24px;
   text-align: center;
-  color: #fff;
+  color: hsl(var(--primary-foreground));
 }
 .banner-content {
   max-width: 800px;
@@ -173,19 +173,20 @@ onMounted(() => {
   align-items: center;
   gap: 8px;
   padding: 20px;
-  background: #fff;
-  border-radius: 12px;
+  background: hsl(var(--card));
+  border-radius: var(--radius);
   cursor: pointer;
-  transition: all 0.25s;
-  border: 2px solid transparent;
+  transition: all 0.2s;
+  border: 1px solid hsl(var(--border));
+  box-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.05);
 }
 .category-card:hover {
   transform: translateY(-2px);
-  box-shadow: 0 4px 16px rgba(0,0,0,0.08);
+  box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
 }
 .category-card.active {
-  border-color: var(--color-primary);
-  background: rgba(47, 143, 107, 0.05);
+  border-color: hsl(var(--primary));
+  background: hsl(var(--primary) / 0.05);
 }
 .category-icon {
   font-size: 32px;
@@ -193,7 +194,7 @@ onMounted(() => {
 .category-label {
   font-size: 14px;
   font-weight: 500;
-  color: var(--color-text);
+  color: hsl(var(--foreground));
 }
 
 /* 搜索 */
@@ -203,10 +204,11 @@ onMounted(() => {
   margin: 0 auto;
 }
 .search-container {
-  background: #fff;
+  background: hsl(var(--card));
   padding: 24px;
-  border-radius: 16px;
-  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  border: 1px solid hsl(var(--border));
+  box-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.05);
 }
 .search-input {
   margin-bottom: 16px;

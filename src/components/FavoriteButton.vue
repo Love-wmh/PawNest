@@ -33,25 +33,25 @@ const toggle = () => {
   align-items: center;
   gap: 6px;
   padding: 8px 20px;
-  border: 2px solid var(--color-accent);
-  border-radius: 24px;
+  border: 1px solid hsl(var(--accent));
+  border-radius: calc(var(--radius) - 2px);
   background: transparent;
-  color: var(--color-accent);
+  color: hsl(var(--accent));
   font-size: 14px;
-  font-weight: 600;
+  font-weight: 500;
   cursor: pointer;
-  transition: all 0.25s;
+  transition: all 0.2s;
 }
 .favorite-button:hover {
-  background: rgba(245, 165, 36, 0.1);
-  transform: scale(1.05);
+  background: hsl(var(--accent) / 0.1);
 }
 .favorite-button.is-favorite {
-  background: var(--color-accent);
-  color: #fff;
+  background: hsl(var(--accent));
+  color: hsl(var(--accent-foreground));
+  border-color: hsl(var(--accent));
 }
 .favorite-button.is-favorite:hover {
-  background: #e0941e;
+  background: hsl(var(--accent) / 0.9);
 }
 .fav-icon {
   font-size: 18px;

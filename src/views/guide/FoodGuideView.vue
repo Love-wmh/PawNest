@@ -154,19 +154,20 @@ onMounted(() => {
 }
 
 .tip-card {
-  background: #fff;
-  border-radius: 16px;
+  background: hsl(var(--card));
+  border-radius: var(--radius);
   padding: 28px;
-  border: 1px solid var(--color-border);
-  transition: all 0.3s;
+  border: 1px solid hsl(var(--border));
+  box-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+  transition: all 0.2s;
 }
 .tip-card:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
 }
 .tip-card.tip-highlight {
-  border-color: var(--color-accent);
-  background: linear-gradient(135deg, rgba(245, 165, 36, 0.05) 0%, rgba(245, 165, 36, 0.02) 100%);
+  border-color: hsl(var(--accent));
+  background: hsl(var(--accent) / 0.05);
 }
 
 .tip-icon {
@@ -176,13 +177,13 @@ onMounted(() => {
 .tip-title {
   font-size: 18px;
   font-weight: 600;
-  color: var(--color-text);
+  color: hsl(var(--foreground));
   margin-bottom: 12px;
 }
 .tip-desc {
   font-size: 14px;
   line-height: 1.7;
-  color: #666;
+  color: hsl(var(--muted-foreground));
 }
 
 /* 宠物饮食指南 */
@@ -192,10 +193,11 @@ onMounted(() => {
   gap: 24px;
 }
 .pet-guide-card {
-  background: #fff;
-  border-radius: 16px;
+  background: hsl(var(--card));
+  border-radius: var(--radius);
   padding: 28px;
-  border: 1px solid var(--color-border);
+  border: 1px solid hsl(var(--border));
+  box-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.05);
 }
 .pet-header {
   display: flex;
@@ -203,7 +205,7 @@ onMounted(() => {
   gap: 12px;
   margin-bottom: 20px;
   padding-bottom: 16px;
-  border-bottom: 2px solid var(--color-border);
+  border-bottom: 2px solid hsl(var(--border));
 }
 .pet-icon {
   font-size: 36px;
@@ -211,7 +213,7 @@ onMounted(() => {
 .pet-header h3 {
   font-size: 20px;
   font-weight: 700;
-  color: var(--color-text);
+  color: hsl(var(--foreground));
 }
 .pet-tips {
   list-style: none;
@@ -224,11 +226,11 @@ onMounted(() => {
   align-items: flex-start;
   gap: 8px;
   font-size: 14px;
-  color: #555;
+  color: hsl(var(--muted-foreground));
   line-height: 1.6;
 }
 .tip-bullet {
-  color: var(--color-primary);
+  color: hsl(var(--primary));
   font-weight: 700;
   font-size: 18px;
 }
@@ -243,20 +245,22 @@ onMounted(() => {
   display: flex;
   gap: 16px;
   padding: 20px;
-  border-radius: 12px;
+  border-radius: var(--radius);
   border-left: 4px solid;
+  background: hsl(var(--card));
+  box-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.05);
 }
 .warning-danger {
-  background: rgba(245, 72, 72, 0.05);
-  border-color: #f54848;
+  background: hsl(var(--destructive) / 0.05);
+  border-color: hsl(var(--destructive));
 }
 .warning-warning {
-  background: rgba(245, 165, 36, 0.05);
-  border-color: var(--color-accent);
+  background: hsl(var(--accent) / 0.05);
+  border-color: hsl(var(--accent));
 }
 .warning-info {
-  background: rgba(47, 143, 107, 0.05);
-  border-color: var(--color-primary);
+  background: hsl(var(--primary) / 0.05);
+  border-color: hsl(var(--primary));
 }
 .warning-icon {
   font-size: 28px;
@@ -265,12 +269,12 @@ onMounted(() => {
 .warning-item h4 {
   font-size: 16px;
   font-weight: 600;
-  color: var(--color-text);
+  color: hsl(var(--foreground));
   margin-bottom: 6px;
 }
 .warning-item p {
   font-size: 14px;
-  color: #666;
+  color: hsl(var(--muted-foreground));
   line-height: 1.6;
 }
 

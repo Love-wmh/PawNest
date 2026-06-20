@@ -60,16 +60,17 @@ const handleViewDetail = () => {
 
 <style scoped>
 .pet-card {
-  background: #fff;
-  border-radius: 16px;
+  background: hsl(var(--card));
+  border-radius: var(--radius);
   overflow: hidden;
   cursor: pointer;
-  transition: all 0.3s;
-  border: 1px solid var(--color-border);
+  transition: all 0.2s;
+  border: 1px solid hsl(var(--border));
+  box-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.05);
 }
 .pet-card:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.1);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
 }
 .card-image {
   position: relative;
@@ -80,7 +81,7 @@ const handleViewDetail = () => {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transition: transform 0.4s;
+  transition: transform 0.3s;
 }
 .pet-card:hover .card-image img {
   transform: scale(1.05);
@@ -89,25 +90,26 @@ const handleViewDetail = () => {
   position: absolute;
   top: 12px;
   right: 12px;
-  background: var(--color-primary);
-  color: #fff;
+  background: hsl(var(--primary));
+  color: hsl(var(--primary-foreground));
   padding: 4px 12px;
-  border-radius: 20px;
+  border-radius: calc(var(--radius) - 2px);
   font-size: 12px;
   font-weight: 600;
+  box-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.05);
 }
 .card-body {
   padding: 16px;
 }
 .card-title {
-  font-size: 17px;
+  font-size: 16px;
   font-weight: 600;
-  color: var(--color-text);
+  color: hsl(var(--foreground));
   margin-bottom: 8px;
 }
 .card-desc {
   font-size: 13px;
-  color: #888;
+  color: hsl(var(--muted-foreground));
   line-height: 1.5;
   margin-bottom: 12px;
   display: -webkit-box;
@@ -123,14 +125,15 @@ const handleViewDetail = () => {
 }
 .tag {
   padding: 2px 10px;
-  border-radius: 12px;
+  border-radius: calc(var(--radius) - 2px);
   font-size: 12px;
-  background: #f0f0f0;
-  color: #666;
+  background: hsl(var(--secondary));
+  color: hsl(var(--secondary-foreground));
+  font-weight: 500;
 }
 .tag-hot {
-  background: rgba(245, 165, 36, 0.15);
-  color: var(--color-accent);
+  background: hsl(var(--accent) / 0.1);
+  color: hsl(var(--accent));
 }
 .card-footer {
   display: flex;
@@ -140,23 +143,25 @@ const handleViewDetail = () => {
 .card-price {
   font-size: 20px;
   font-weight: 700;
-  color: var(--color-accent);
+  color: hsl(var(--accent));
 }
 .fav-btn {
   border: none;
   background: none;
   cursor: pointer;
   font-size: 14px;
-  color: #999;
+  color: hsl(var(--muted-foreground));
   padding: 6px 12px;
-  border-radius: 8px;
-  transition: all 0.25s;
+  border-radius: calc(var(--radius) - 2px);
+  transition: all 0.2s;
+  font-weight: 500;
 }
 .fav-btn:hover {
-  background: rgba(245, 165, 36, 0.1);
+  background: hsl(var(--accent) / 0.1);
+  color: hsl(var(--accent));
 }
 .fav-btn.is-fav {
-  color: var(--color-accent);
+  color: hsl(var(--accent));
   font-weight: 600;
 }
 </style>

@@ -114,19 +114,20 @@ onMounted(() => {
 }
 
 .tip-card {
-  background: #fff;
-  border-radius: 16px;
+  background: hsl(var(--card));
+  border-radius: var(--radius);
   padding: 28px;
-  border: 1px solid var(--color-border);
-  transition: all 0.3s;
+  border: 1px solid hsl(var(--border));
+  box-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+  transition: all 0.2s;
 }
 .tip-card:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
 }
 .tip-card.tip-highlight {
-  border-color: var(--color-accent);
-  background: linear-gradient(135deg, rgba(245, 165, 36, 0.05) 0%, rgba(245, 165, 36, 0.02) 100%);
+  border-color: hsl(var(--accent));
+  background: hsl(var(--accent) / 0.05);
 }
 
 .tip-icon {
@@ -136,13 +137,13 @@ onMounted(() => {
 .tip-title {
   font-size: 18px;
   font-weight: 600;
-  color: var(--color-text);
+  color: hsl(var(--foreground));
   margin-bottom: 12px;
 }
 .tip-desc {
   font-size: 14px;
   line-height: 1.7;
-  color: #666;
+  color: hsl(var(--muted-foreground));
 }
 
 /* 小贴士列表 */
@@ -154,16 +155,17 @@ onMounted(() => {
 .tip-item {
   display: flex;
   gap: 20px;
-  background: #fff;
-  border-radius: 12px;
+  background: hsl(var(--card));
+  border-radius: var(--radius);
   padding: 24px;
-  border: 1px solid var(--color-border);
+  border: 1px solid hsl(var(--border));
+  box-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.05);
 }
 .tip-number {
   width: 40px;
   height: 40px;
-  background: var(--color-primary);
-  color: #fff;
+  background: hsl(var(--primary));
+  color: hsl(var(--primary-foreground));
   border-radius: 50%;
   display: flex;
   align-items: center;
@@ -175,12 +177,12 @@ onMounted(() => {
 .tip-content h4 {
   font-size: 16px;
   font-weight: 600;
-  color: var(--color-text);
+  color: hsl(var(--foreground));
   margin-bottom: 8px;
 }
 .tip-content p {
   font-size: 14px;
-  color: #666;
+  color: hsl(var(--muted-foreground));
   line-height: 1.6;
 }
 

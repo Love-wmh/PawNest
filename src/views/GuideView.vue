@@ -52,12 +52,12 @@ const isActive = (path: string) => {
 .guide-header h1 {
   font-size: 36px;
   font-weight: 700;
-  color: var(--color-text);
+  color: hsl(var(--foreground));
   margin-bottom: 12px;
 }
 .guide-header p {
   font-size: 16px;
-  color: #888;
+  color: hsl(var(--muted-foreground));
 }
 
 .guide-container {
@@ -73,10 +73,11 @@ const isActive = (path: string) => {
   align-self: start;
 }
 .guide-nav {
-  background: #fff;
-  border-radius: 16px;
+  background: hsl(var(--card));
+  border-radius: var(--radius);
   padding: 16px;
-  border: 1px solid var(--color-border);
+  border: 1px solid hsl(var(--border));
+  box-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.05);
   display: flex;
   flex-direction: column;
   gap: 8px;
@@ -86,20 +87,20 @@ const isActive = (path: string) => {
   align-items: center;
   gap: 12px;
   padding: 14px 16px;
-  border-radius: 12px;
+  border-radius: calc(var(--radius) - 2px);
   text-decoration: none;
-  color: var(--color-text);
+  color: hsl(var(--muted-foreground));
   font-size: 15px;
   font-weight: 500;
-  transition: all 0.25s;
+  transition: all 0.2s;
 }
 .guide-nav a:hover {
-  background: rgba(47, 143, 107, 0.05);
-  color: var(--color-primary);
+  background: hsl(var(--accent));
+  color: hsl(var(--accent-foreground));
 }
 .guide-nav a.active {
-  background: var(--color-primary);
-  color: #fff;
+  background: hsl(var(--primary));
+  color: hsl(var(--primary-foreground));
 }
 .nav-icon {
   font-size: 20px;

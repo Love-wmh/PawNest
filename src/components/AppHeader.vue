@@ -34,11 +34,12 @@ const isActive = (path: string) => {
 
 <style scoped>
 .app-header {
-  background: #fff;
-  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
+  background: hsl(var(--card));
+  border-bottom: 1px solid hsl(var(--border));
   position: sticky;
   top: 0;
   z-index: 100;
+  box-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.05);
 }
 .header-container {
   max-width: 1200px;
@@ -54,9 +55,13 @@ const isActive = (path: string) => {
   align-items: center;
   gap: 8px;
   text-decoration: none;
-  color: var(--color-primary);
+  color: hsl(var(--primary));
   font-size: 20px;
   font-weight: 700;
+  transition: opacity 0.2s;
+}
+.logo:hover {
+  opacity: 0.8;
 }
 .logo-icon {
   font-size: 28px;
@@ -64,24 +69,25 @@ const isActive = (path: string) => {
 .nav-menu {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 4px;
 }
 .nav-menu a {
   text-decoration: none;
-  color: var(--color-text);
+  color: hsl(var(--muted-foreground));
   padding: 8px 16px;
-  border-radius: 8px;
-  font-size: 15px;
-  transition: all 0.25s;
+  border-radius: calc(var(--radius) - 2px);
+  font-size: 14px;
+  font-weight: 500;
+  transition: all 0.2s;
   position: relative;
 }
 .nav-menu a:hover {
-  color: var(--color-primary);
-  background: rgba(47, 143, 107, 0.06);
+  color: hsl(var(--foreground));
+  background: hsl(var(--accent));
 }
 .nav-menu a.active {
-  color: var(--color-primary);
-  background: rgba(47, 143, 107, 0.1);
+  color: hsl(var(--primary));
+  background: hsl(var(--primary) / 0.1);
   font-weight: 600;
 }
 .favorite-link {

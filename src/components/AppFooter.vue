@@ -16,8 +16,8 @@
 
 <style scoped>
 .app-footer {
-  background: var(--color-primary);
-  color: #fff;
+  background: hsl(var(--primary));
+  color: hsl(var(--primary-foreground));
   margin-top: 60px;
 }
 .footer-container {

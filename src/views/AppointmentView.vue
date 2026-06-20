@@ -125,10 +125,10 @@ onMounted(() => {
 
 /* 左侧说明 */
 .info-card {
-  background: linear-gradient(135deg, var(--color-primary) 0%, #4db88a 100%);
-  border-radius: 20px;
+  background: hsl(var(--primary));
+  border-radius: var(--radius);
   padding: 40px;
-  color: #fff;
+  color: hsl(var(--primary-foreground));
 }
 .info-title {
   font-size: 28px;
@@ -166,10 +166,11 @@ onMounted(() => {
 
 /* 右侧表单 */
 .form-wrapper {
-  background: #fff;
-  border-radius: 20px;
+  background: hsl(var(--card));
+  border-radius: var(--radius);
   padding: 32px;
-  border: 1px solid var(--color-border);
+  border: 1px solid hsl(var(--border));
+  box-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.05);
 }
 
 /* 预约记录 */
@@ -179,14 +180,15 @@ onMounted(() => {
   gap: 20px;
 }
 .record-card {
-  background: #fff;
-  border-radius: 16px;
+  background: hsl(var(--card));
+  border-radius: var(--radius);
   padding: 20px;
-  border: 1px solid var(--color-border);
-  transition: all 0.25s;
+  border: 1px solid hsl(var(--border));
+  box-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+  transition: all 0.2s;
 }
 .record-card:hover {
-  box-shadow: 0 4px 16px rgba(0,0,0,0.08);
+  box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
 }
 .record-header {
   display: flex;
@@ -194,12 +196,12 @@ onMounted(() => {
   align-items: center;
   margin-bottom: 16px;
   padding-bottom: 12px;
-  border-bottom: 1px solid var(--color-border);
+  border-bottom: 1px solid hsl(var(--border));
 }
 .record-header h4 {
   font-size: 18px;
   font-weight: 600;
-  color: var(--color-text);
+  color: hsl(var(--foreground));
 }
 .record-body {
   display: grid;
@@ -214,20 +216,20 @@ onMounted(() => {
 }
 .record-item .label {
   font-size: 12px;
-  color: #888;
+  color: hsl(var(--muted-foreground));
 }
 .record-item .value {
   font-size: 14px;
-  color: var(--color-text);
+  color: hsl(var(--foreground));
   font-weight: 500;
 }
 .record-footer {
   padding-top: 12px;
-  border-top: 1px solid var(--color-border);
+  border-top: 1px solid hsl(var(--border));
 }
 .create-time {
   font-size: 12px;
-  color: #999;
+  color: hsl(var(--muted-foreground));
 }
 
 @media (max-width: 768px) {
