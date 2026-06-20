@@ -26,6 +26,12 @@ const routes: RouteRecordRaw[] = [
     meta: { title: '服务预约' }
   },
   {
+    path: '/favorite',
+    name: 'Favorite',
+    component: () => import('@/views/FavoriteView.vue'),
+    meta: { title: '我的收藏' }
+  },
+  {
     path: '/guide',
     name: 'Guide',
     component: () => import('@/views/GuideView.vue'),

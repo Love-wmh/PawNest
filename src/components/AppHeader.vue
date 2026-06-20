@@ -24,7 +24,7 @@ const isActive = (path: string) => {
           服务预约
         </RouterLink>
         <RouterLink to="/guide" :class="{ active: isActive('/guide') }">养宠指南</RouterLink>
-        <RouterLink to="/home" class="favorite-link">
+        <RouterLink to="/favorite" class="favorite-link">
           收藏 <el-badge :value="petStore.favoriteCount" :hidden="petStore.favoriteCount === 0" />
         </RouterLink>
       </nav>
