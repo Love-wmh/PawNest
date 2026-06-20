@@ -6,7 +6,9 @@
 
 项目名称建议：宠爱生活馆 PetLife
 
-技术栈：Vue 3、Vite、Vue Router、Pinia、Element Plus、CSS3
+技术栈：Vue 3、TypeScript、Vite、Vue Router、Pinia、Element Plus、CSS3
+
+包管理器：pnpm
 
 提交形式：将完整项目代码与项目手册一起打包为压缩包提交。
 
@@ -114,6 +116,8 @@ Web前端框架技术期末_张三_29级软件技术10班_1234567890
 }
 ```
 
+> 注：项目使用 TypeScript，实际文件为 `.ts` 和 `.vue`（`<script setup lang="ts">`）。
+
 ### 4.3 页面三：宠物服务预约页
 
 路由路径：
@@ -171,25 +175,28 @@ Web前端框架技术期末_张三_29级软件技术10班_1234567890
 pet-life-vue/
 ├─ index.html
 ├─ package.json
-├─ vite.config.js
+├─ vite.config.ts
+├─ tsconfig.json
+├─ tsconfig.app.json
+├─ tsconfig.node.json
 ├─ README.md
 ├─ docs/
 │  └─ pet-life-vue-project-plan.md
 ├─ public/
 │  └─ images/
 ├─ src/
-│  ├─ main.js
+│  ├─ main.ts
 │  ├─ App.vue
 │  ├─ assets/
 │  │  ├─ base.css
 │  │  └─ pet-theme.css
 │  ├─ router/
-│  │  └─ index.js
+│  │  └─ index.ts
 │  ├─ stores/
-│  │  ├─ petStore.js
-│  │  └─ appointmentStore.js
+│  │  ├─ petStore.ts
+│  │  └─ appointmentStore.ts
 │  ├─ directives/
-│  │  └─ highlight.js
+│  │  └─ highlight.ts
 │  ├─ components/
 │  │  ├─ AppHeader.vue
 │  │  ├─ AppFooter.vue
