@@ -24,7 +24,7 @@ export const usePetStore = defineStore('pet', () => {
       type: '用品',
       price: 89,
       tags: ['营养', '幼猫', '热销'],
-      image: 'https://images.unsplash.com/photo-1589924691994-401358655e45?w=400&h=300&fit=crop',
+      image: '/images/kitten-food.svg',
       description: '适合幼猫成长阶段的高蛋白营养粮，含有关节保护成分，帮助幼猫健康成长。'
     },
     {
@@ -44,7 +44,7 @@ export const usePetStore = defineStore('pet', () => {
       type: '用品',
       price: 45,
       tags: ['玩具', '互动', '热销'],
-      image: 'https://images.unsplash.com/photo-1545244848-7cb0b88b107e?w=400&h=300&fit=crop',
+      image: '/images/cat-toys.svg',
       description: '包含逗猫棒、小球、老鼠玩具等多种玩具，满足猫咪日常玩耍需求。'
     },
     {
