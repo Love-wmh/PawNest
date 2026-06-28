@@ -21,7 +21,7 @@ const submitSearch = () => {
 <template>
   <header class="site-header">
     <div class="header-main">
-      <RouterLink to="/home" class="brand">petjoy</RouterLink>
+      <RouterLink to="/home" class="brand">宠悦生活</RouterLink>
 
       <form class="search-box" @submit.prevent="submitSearch">
         <input v-model="searchText" type="search" placeholder="搜索宠物用品、护理或服务" />

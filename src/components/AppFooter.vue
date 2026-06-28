@@ -4,14 +4,14 @@
 <template>
   <footer class="app-footer">
     <div class="footer-container">
-      <div class="footer-brand">petjoy</div>
+      <div class="footer-brand">宠悦生活</div>
       <div class="footer-links">
         <RouterLink to="/home">首页</RouterLink>
         <RouterLink to="/appointment">服务预约</RouterLink>
         <RouterLink to="/guide">养宠指南</RouterLink>
         <RouterLink to="/favorite">我的收藏</RouterLink>
       </div>
-      <p>宠爱生活馆，用清爽的页面承载日常养宠服务。</p>
+      <p>宠悦生活，用清爽的页面承载日常养宠服务。</p>
     </div>
   </footer>
 </template>

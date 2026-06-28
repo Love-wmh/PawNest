@@ -65,7 +65,7 @@ const router = createRouter({
 // 路由守卫 - 设置页面标题
 router.beforeEach((to, _from, next) => {
   const title = to.meta.title as string
-  document.title = title ? `${title} - 宠爱生活馆` : '宠爱生活馆'
+  document.title = title ? `${title} - 宠悦生活` : '宠悦生活'
   next()
 })
 

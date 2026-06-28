@@ -4,7 +4,7 @@ import AppFooter from './components/AppFooter.vue'
 import { provide } from 'vue'
 
 provide('siteConfig', {
-  siteName: '宠爱生活馆',
+  siteName: '宠悦生活',
   theme: {
     primaryColor: '#1f4fc9',
     accentColor: '#ffc414'
