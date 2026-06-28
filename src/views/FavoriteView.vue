@@ -6,119 +6,130 @@ const petStore = usePetStore()
 </script>
 
 <template>
-  <div class="favorite-page">
-    <div class="page-container">
-      <h1 class="page-title">我的收藏</h1>
-      
-      <div v-if="petStore.favoriteItems.length > 0" class="favorite-list">
-        <div class="items-grid">
-          <PetCard
-            v-for="item in petStore.favoriteItems"
-            :key="item.id"
-            :item="item"
-          />
-        </div>
+  <div class="favorite-page page-shell">
+    <section class="favorite-hero">
+      <div>
+        <span>Favorites</span>
+        <h1>我的收藏</h1>
+        <p>把常看的用品和服务放在这里，后续浏览和预约更快。</p>
       </div>
-      
-      <div v-else class="empty-state">
-        <div class="empty-icon">☆</div>
-        <h3 class="empty-title">暂无收藏</h3>
-        <p class="empty-desc">您还没有收藏任何商品，快去逛逛吧</p>
-        <RouterLink to="/home" class="back-home-btn">返回首页</RouterLink>
+      <RouterLink to="/home">继续逛逛</RouterLink>
+    </section>
+
+    <div v-if="petStore.favoriteItems.length > 0" class="items-grid">
+      <PetCard v-for="item in petStore.favoriteItems" :key="item.id" :item="item" />
+    </div>
+
+    <div v-else class="empty-state">
+      <div class="empty-icon">
+        <el-icon><Star /></el-icon>
       </div>
+      <h3>暂无收藏</h3>
+      <p>从首页商品卡片右下角点击星标即可加入收藏。</p>
+      <RouterLink to="/home" class="blue-button">返回首页</RouterLink>
     </div>
   </div>
 </template>
 
 <style scoped>
-.favorite-page {
-  min-height: calc(100vh - 64px);
-  background: hsl(var(--background));
-  padding: 32px 0;
+.favorite-hero {
+  margin-bottom: 24px;
+  padding: 30px;
+  border-radius: 16px;
+  background: hsl(var(--primary));
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
 }
 
-.page-container {
-  max-width: 1200px;
-  margin: 0 auto;
-  padding: 0 24px;
+.favorite-hero span {
+  color: hsl(var(--accent));
+  font-size: 12px;
+  font-weight: 950;
+  text-transform: uppercase;
 }
 
-.page-title {
-  font-size: 28px;
-  font-weight: 700;
-  color: hsl(var(--foreground));
-  margin-bottom: 32px;
+.favorite-hero h1 {
+  margin-top: 4px;
+  font-size: 34px;
+  font-weight: 950;
+}
+
+.favorite-hero p {
+  margin-top: 8px;
+  color: rgb(255 255 255 / 0.84);
+}
+
+.favorite-hero a {
+  height: 42px;
+  padding: 0 20px;
+  border-radius: 12px;
+  background: white;
+  color: hsl(var(--primary));
+  display: inline-flex;
+  align-items: center;
+  font-weight: 950;
 }
 
 .items-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-  gap: 24px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 20px;
 }
 
 .empty-state {
-  text-align: center;
-  padding: 80px 20px;
-  background: hsl(var(--card));
-  border-radius: var(--radius);
+  min-height: 360px;
+  padding: 56px 24px;
   border: 1px solid hsl(var(--border));
+  border-radius: 18px;
+  background: white;
+  box-shadow: 0 14px 32px rgb(27 54 96 / 0.08);
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
 }
 
 .empty-icon {
-  font-size: 64px;
+  width: 82px;
+  height: 82px;
+  border-radius: 50%;
+  background: hsl(var(--secondary));
+  color: hsl(var(--primary));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 34px;
+}
+
+.empty-state h3 {
+  margin-top: 20px;
+  font-size: 24px;
+  font-weight: 950;
+}
+
+.empty-state p {
+  margin: 8px 0 22px;
   color: hsl(var(--muted-foreground));
-  margin-bottom: 20px;
 }
 
-.empty-title {
-  font-size: 20px;
-  font-weight: 600;
-  color: hsl(var(--foreground));
-  margin-bottom: 8px;
-}
-
-.empty-desc {
-  font-size: 14px;
-  color: hsl(var(--muted-foreground));
-  margin-bottom: 24px;
-}
-
-.back-home-btn {
-  display: inline-block;
-  padding: 10px 24px;
-  background: hsl(var(--primary));
-  color: hsl(var(--primary-foreground));
-  text-decoration: none;
-  border-radius: calc(var(--radius) - 2px);
-  font-weight: 500;
-  transition: opacity 0.2s;
-}
-
-.back-home-btn:hover {
-  opacity: 0.9;
-}
-
-@media (max-width: 768px) {
-  .page-container {
-    padding: 0 16px;
-  }
-  
-  .page-title {
-    font-size: 24px;
-    margin-bottom: 24px;
-  }
-  
+@media (max-width: 900px) {
   .items-grid {
-    grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
-    gap: 16px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
-  
-  .empty-state {
-    padding: 60px 20px;
+}
+
+@media (max-width: 560px) {
+  .favorite-hero {
+    align-items: flex-start;
+    flex-direction: column;
   }
-  
-  .empty-icon {
-    font-size: 48px;
+
+  .items-grid {
+    grid-template-columns: 1fr;
   }
 }
 </style>

@@ -25,143 +25,134 @@ const handleViewDetail = () => {
 </script>
 
 <template>
-  <div class="pet-card" @click="handleViewDetail">
+  <article class="pet-card" @click="handleViewDetail">
     <div class="card-image">
       <img :src="item.image" :alt="item.name" />
-      <span class="card-type-badge">{{ item.type }}</span>
+      <span>{{ item.type }}</span>
     </div>
     <div class="card-body">
-      <h3 class="card-title">{{ item.name }}</h3>
-      <p class="card-desc">{{ item.description }}</p>
-      <div class="card-tags">
-        <span
-          v-for="tag in item.tags"
-          :key="tag"
-          class="tag"
-          :class="{ 'tag-hot': tag === '热销' || tag === '推荐' }"
-          v-highlight
-        >
-          {{ tag }}
-        </span>
-      </div>
-      <div class="card-footer">
-        <span class="card-price">¥{{ item.price }}</span>
+      <div class="rating">★★★★★</div>
+      <h3>{{ item.name }}</h3>
+      <p>{{ item.description }}</p>
+      <div class="card-meta">
+        <strong>¥{{ item.price }}</strong>
         <button
           class="fav-btn"
-          :class="{ 'is-fav': petStore.isFavorite(item.id) }"
+          :class="{ active: petStore.isFavorite(item.id) }"
           @click.stop="handleFavorite"
+          aria-label="收藏"
         >
-          {{ petStore.isFavorite(item.id) ? '★ 已收藏' : '☆ 收藏' }}
+          <el-icon><StarFilled v-if="petStore.isFavorite(item.id)" /><Star v-else /></el-icon>
         </button>
       </div>
     </div>
-  </div>
+  </article>
 </template>
 
 <style scoped>
 .pet-card {
-  background: hsl(var(--card));
-  border-radius: var(--radius);
+  min-width: 0;
   overflow: hidden;
   cursor: pointer;
-  transition: all 0.2s;
+  background: hsl(var(--card));
   border: 1px solid hsl(var(--border));
-  box-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+  border-radius: 14px;
+  box-shadow: 0 8px 22px rgb(27 54 96 / 0.07);
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
 }
+
 .pet-card:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+  transform: translateY(-3px);
+  box-shadow: 0 14px 30px rgb(27 54 96 / 0.12);
 }
+
 .card-image {
   position: relative;
-  height: 200px;
-  overflow: hidden;
+  height: 188px;
+  background: hsl(var(--muted));
 }
+
 .card-image img {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transition: transform 0.3s;
+  display: block;
 }
-.pet-card:hover .card-image img {
-  transform: scale(1.05);
-}
-.card-type-badge {
+
+.card-image span {
   position: absolute;
+  left: 12px;
   top: 12px;
-  right: 12px;
-  background: hsl(var(--primary));
-  color: hsl(var(--primary-foreground));
-  padding: 4px 12px;
-  border-radius: calc(var(--radius) - 2px);
+  padding: 5px 10px;
+  border-radius: 999px;
+  background: white;
+  color: hsl(var(--primary));
   font-size: 12px;
-  font-weight: 600;
-  box-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+  font-weight: 900;
 }
+
 .card-body {
-  padding: 16px;
+  padding: 15px;
 }
-.card-title {
-  font-size: 16px;
-  font-weight: 600;
-  color: hsl(var(--foreground));
-  margin-bottom: 8px;
-}
-.card-desc {
-  font-size: 13px;
-  color: hsl(var(--muted-foreground));
-  line-height: 1.5;
-  margin-bottom: 12px;
-  display: -webkit-box;
-  -webkit-line-clamp: 2;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
-}
-.card-tags {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-  margin-bottom: 14px;
-}
-.tag {
-  padding: 2px 10px;
-  border-radius: calc(var(--radius) - 2px);
-  font-size: 12px;
-  background: hsl(var(--secondary));
-  color: hsl(var(--secondary-foreground));
-  font-weight: 500;
-}
-.tag-hot {
-  background: hsl(var(--accent) / 0.1);
+
+.rating {
   color: hsl(var(--accent));
+  font-size: 12px;
+  letter-spacing: 1px;
+  margin-bottom: 6px;
 }
-.card-footer {
+
+.card-body h3 {
+  min-height: 42px;
+  color: hsl(var(--foreground));
+  font-size: 16px;
+  line-height: 1.3;
+  font-weight: 900;
+}
+
+.card-body p {
+  height: 42px;
+  margin-top: 8px;
+  color: hsl(var(--muted-foreground));
+  font-size: 13px;
+  line-height: 1.6;
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.card-meta {
+  margin-top: 14px;
   display: flex;
   align-items: center;
   justify-content: space-between;
 }
-.card-price {
-  font-size: 20px;
-  font-weight: 700;
-  color: hsl(var(--accent));
+
+.card-meta strong {
+  color: hsl(var(--primary));
+  font-size: 22px;
+  line-height: 1;
 }
+
 .fav-btn {
-  border: none;
-  background: none;
+  width: 38px;
+  height: 38px;
+  border: 1px solid hsl(var(--border));
+  border-radius: 50%;
+  background: white;
+  color: hsl(var(--primary));
   cursor: pointer;
-  font-size: 14px;
-  color: hsl(var(--muted-foreground));
-  padding: 6px 12px;
-  border-radius: calc(var(--radius) - 2px);
-  transition: all 0.2s;
-  font-weight: 500;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.18s ease, color 0.18s ease, border-color 0.18s ease;
 }
+
+.fav-btn.active,
 .fav-btn:hover {
-  background: hsl(var(--accent) / 0.1);
-  color: hsl(var(--accent));
-}
-.fav-btn.is-fav {
-  color: hsl(var(--accent));
-  font-weight: 600;
+  background: hsl(var(--primary));
+  color: white;
+  border-color: hsl(var(--primary));
 }
 </style>

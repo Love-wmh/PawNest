@@ -21,24 +21,37 @@ defineProps<{
 
 <style scoped>
 .base-section {
-  margin-bottom: 48px;
+  margin: 42px 0;
 }
+
 .section-header {
-  text-align: center;
-  margin-bottom: 32px;
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  gap: 20px;
+  margin-bottom: 20px;
 }
+
 .section-title {
-  font-size: 28px;
-  font-weight: 700;
+  font-size: 25px;
+  line-height: 1.2;
+  font-weight: 900;
   color: hsl(var(--foreground));
-  margin-bottom: 8px;
 }
+
 .section-subtitle {
-  font-size: 15px;
+  margin-top: 6px;
   color: hsl(var(--muted-foreground));
+  font-size: 14px;
 }
+
 .section-content {
-  max-width: 1200px;
-  margin: 0 auto;
+  width: 100%;
+}
+
+@media (max-width: 640px) {
+  .section-header {
+    display: block;
+  }
 }
 </style>

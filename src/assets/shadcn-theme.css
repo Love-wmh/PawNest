@@ -1,290 +1,138 @@
-/* shadcn风格主题变量系统 */
 :root {
-  --background: 0 0% 100%;
-  --foreground: 240 10% 3.9%;
+  --background: 210 33% 98%;
+  --foreground: 221 42% 16%;
   --card: 0 0% 100%;
-  --card-foreground: 240 10% 3.9%;
+  --card-foreground: 221 42% 16%;
   --popover: 0 0% 100%;
-  --popover-foreground: 240 10% 3.9%;
-  --primary: 142 71% 45%;
-  --primary-foreground: 355 100% 100%;
-  --secondary: 240 4.8% 95.9%;
-  --secondary-foreground: 240 5.9% 10%;
-  --muted: 240 4.8% 95.9%;
-  --muted-foreground: 240 3.8% 46.1%;
-  --accent: 24 95% 53%;
-  --accent-foreground: 0 0% 100%;
-  --destructive: 0 84% 60%;
+  --popover-foreground: 221 42% 16%;
+  --primary: 224 76% 45%;
+  --primary-foreground: 0 0% 100%;
+  --secondary: 215 100% 95%;
+  --secondary-foreground: 224 76% 30%;
+  --muted: 215 24% 93%;
+  --muted-foreground: 218 16% 42%;
+  --accent: 43 100% 54%;
+  --accent-foreground: 221 42% 16%;
+  --destructive: 0 72% 48%;
   --destructive-foreground: 0 0% 100%;
-  --border: 240 5.9% 90%;
-  --input: 240 5.9% 90%;
-  --ring: 142 71% 45%;
-  --radius: 0.375rem;
+  --border: 214 25% 88%;
+  --input: 214 25% 88%;
+  --ring: 224 76% 45%;
+  --radius: 0.875rem;
+  --page-width: 1440px;
+  --content-width: 1200px;
 }
 
-.dark {
-  --background: 240 10% 3.9%;
-  --foreground: 0 0% 98%;
-  --card: 240 10% 3.9%;
-  --card-foreground: 0 0% 98%;
-  --popover: 240 10% 3.9%;
-  --popover-foreground: 0 0% 98%;
-  --primary: 142 71% 45%;
-  --primary-foreground: 355 100% 100%;
-  --secondary: 240 3.7% 15.9%;
-  --secondary-foreground: 0 0% 98%;
-  --muted: 240 3.7% 15.9%;
-  --muted-foreground: 240 5% 64.9%;
-  --accent: 24 95% 53%;
-  --accent-foreground: 0 0% 100%;
-  --destructive: 0 84% 60%;
-  --destructive-foreground: 0 0% 100%;
-  --border: 240 3.7% 15.9%;
-  --input: 240 3.7% 15.9%;
-  --ring: 142 71% 45%;
-}
-
-/* 基础颜色转换 */
 * {
   border-color: hsl(var(--border));
 }
 
+html {
+  background: hsl(var(--background));
+}
+
 body {
-  background-color: hsl(var(--background));
+  background: hsl(var(--background));
   color: hsl(var(--foreground));
   font-family:
-    -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue",
-    Arial, sans-serif;
+    Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont,
+    "Segoe UI", "Microsoft YaHei", Arial, sans-serif;
 }
 
-/* 容器 */
+#app {
+  min-height: 100vh;
+}
+
 .container {
-  max-width: 1200px;
+  width: min(100% - 48px, var(--content-width));
   margin: 0 auto;
-  padding: 0 24px;
 }
 
-/* 卡片样式 - shadcn风格 */
-.card {
+.page-shell {
+  width: min(100% - 48px, var(--content-width));
+  margin: 0 auto;
+  padding: 28px 0 56px;
+}
+
+.surface {
   background: hsl(var(--card));
-  color: hsl(var(--card-foreground));
-  border-radius: var(--radius);
   border: 1px solid hsl(var(--border));
-  box-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.05);
-  transition: all 0.2s ease;
+  border-radius: var(--radius);
+  box-shadow: 0 10px 30px rgb(27 54 96 / 0.08);
 }
 
-.card:hover {
-  box-shadow:
-    0 4px 6px -1px rgb(0 0 0 / 0.1),
-    0 2px 4px -2px rgb(0 0 0 / 0.1);
-}
-
-/* 按钮样式 - shadcn风格 */
-.btn {
+.blue-button {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 0.5rem;
-  border-radius: calc(var(--radius) - 2px);
-  font-size: 0.875rem;
-  font-weight: 500;
-  transition: all 0.2s;
-  border: 1px solid transparent;
-  cursor: pointer;
-  white-space: nowrap;
-}
-
-.btn:disabled {
-  opacity: 0.5;
-  cursor: not-allowed;
-}
-
-.btn-primary {
+  gap: 8px;
+  min-height: 42px;
+  padding: 0 22px;
+  border: 0;
+  border-radius: 12px;
   background: hsl(var(--primary));
   color: hsl(var(--primary-foreground));
-  box-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.18s ease, box-shadow 0.18s ease, opacity 0.18s ease;
+  box-shadow: 0 10px 18px rgb(28 74 191 / 0.22);
 }
 
-.btn-primary:hover {
-  background: hsl(var(--primary) / 0.9);
+.blue-button:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 14px 24px rgb(28 74 191 / 0.25);
 }
 
-.btn-secondary {
-  background: hsl(var(--secondary));
-  color: hsl(var(--secondary-foreground));
-  box-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.05);
-}
-
-.btn-secondary:hover {
-  background: hsl(var(--secondary) / 0.8);
-}
-
-.btn-outline {
-  border: 1px solid hsl(var(--input));
-  background: hsl(var(--background));
-  color: hsl(var(--foreground));
-  box-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.05);
-}
-
-.btn-outline:hover {
-  background: hsl(var(--accent));
-  color: hsl(var(--accent-foreground));
-}
-
-.btn-ghost {
-  background: transparent;
-  color: hsl(var(--foreground));
-}
-
-.btn-ghost:hover {
-  background: hsl(var(--accent));
-  color: hsl(var(--accent-foreground));
-}
-
-.btn-destructive {
-  background: hsl(var(--destructive) / 0.1);
-  color: hsl(var(--destructive));
-  box-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.05);
-}
-
-.btn-destructive:hover {
-  background: hsl(var(--destructive) / 0.2);
-}
-
-.btn-link {
-  background: transparent;
-  color: hsl(var(--primary));
-  text-decoration: underline;
-  text-underline-offset: 4px;
-}
-
-.btn-link:hover {
-  text-decoration: underline;
-}
-
-/* 标签样式 - shadcn badge风格 */
-.badge {
+.ghost-button {
   display: inline-flex;
   align-items: center;
-  border-radius: calc(var(--radius) - 2px);
-  border: 1px solid transparent;
-  padding: 0.25rem 0.625rem;
-  font-size: 0.75rem;
-  font-weight: 600;
-  transition: all 0.2s;
-}
-
-.badge-default {
-  background: hsl(var(--primary));
-  color: hsl(var(--primary-foreground));
-  box-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.05);
-}
-
-.badge-secondary {
-  background: hsl(var(--secondary));
-  color: hsl(var(--secondary-foreground));
-}
-
-.badge-outline {
+  justify-content: center;
+  gap: 8px;
+  min-height: 42px;
+  padding: 0 20px;
   border: 1px solid hsl(var(--border));
+  border-radius: 12px;
+  background: hsl(var(--card));
   color: hsl(var(--foreground));
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: border-color 0.18s ease, color 0.18s ease;
 }
 
-.badge-destructive {
-  background: hsl(var(--destructive));
-  color: hsl(var(--destructive-foreground));
-  box-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+.ghost-button:hover {
+  border-color: hsl(var(--primary));
+  color: hsl(var(--primary));
 }
 
-/* 输入框样式 - shadcn风格 */
-.input {
-  display: flex;
-  height: 2.25rem;
-  width: 100%;
-  border-radius: calc(var(--radius) - 2px);
-  border: 1px solid hsl(var(--input));
-  background: hsl(var(--background));
-  padding: 0.5rem 0.75rem;
-  font-size: 0.875rem;
-  color: hsl(var(--foreground));
-  transition: all 0.2s;
-  box-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.05);
-}
-
-.input:focus {
-  outline: none;
-  border-color: hsl(var(--ring));
-  box-shadow: 0 0 0 2px hsl(var(--ring) / 0.3);
-}
-
-.input::placeholder {
-  color: hsl(var(--muted-foreground));
-}
-
-.input:disabled {
-  opacity: 0.5;
-  cursor: not-allowed;
-}
-
-/* 分隔线 */
-.separator {
-  background: hsl(var(--border));
-  flex-shrink: 0;
-}
-
-.separator-horizontal {
-  height: 1px;
-  width: 100%;
-}
-
-.separator-vertical {
-  width: 1px;
-  height: 100%;
-}
-
-/* 骨架屏 */
-.skeleton {
-  animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
-  background: hsl(var(--muted));
-  border-radius: var(--radius);
-}
-
-@keyframes pulse {
-  0%,
-  100% {
-    opacity: 1;
-  }
-  50% {
-    opacity: 0.5;
-  }
-}
-
-/* 高亮指令样式 - 使用accent色 */
 .highlight-effect {
-  background: hsl(var(--accent) / 0.1);
-  border-radius: calc(var(--radius) - 4px);
-  padding: 0.125rem 0.25rem;
-  animation: highlight-pulse 2s ease-in-out infinite;
+  background: hsl(var(--secondary));
+  border-radius: 999px;
+  padding: 2px 8px;
 }
 
-@keyframes highlight-pulse {
-  0%,
-  100% {
-    opacity: 1;
-  }
-  50% {
-    opacity: 0.7;
-  }
+.el-button--primary {
+  --el-button-bg-color: hsl(var(--primary));
+  --el-button-border-color: hsl(var(--primary));
+  --el-button-hover-bg-color: hsl(224 76% 39%);
+  --el-button-hover-border-color: hsl(224 76% 39%);
 }
 
-/* 响应式 */
+.el-input__wrapper,
+.el-select__wrapper,
+.el-textarea__inner {
+  border-radius: 12px;
+  box-shadow: 0 0 0 1px hsl(var(--border)) inset;
+}
+
 @media (max-width: 768px) {
-  html {
-    font-size: 14px;
+  .container,
+  .page-shell {
+    width: min(100% - 28px, var(--content-width));
   }
 
-  .container {
-    padding: 0 16px;
+  .page-shell {
+    padding-top: 18px;
   }
 }

@@ -3,12 +3,11 @@ import AppHeader from './components/AppHeader.vue'
 import AppFooter from './components/AppFooter.vue'
 import { provide } from 'vue'
 
-// 提供全局配置
 provide('siteConfig', {
   siteName: '宠爱生活馆',
   theme: {
-    primaryColor: '#2F8F6B',
-    accentColor: '#F5A524'
+    primaryColor: '#1f4fc9',
+    accentColor: '#ffc414'
   }
 })
 </script>
@@ -28,6 +27,7 @@ provide('siteConfig', {
   min-height: 100vh;
   display: flex;
   flex-direction: column;
+  background: hsl(var(--background));
 }
 
 .main-content {

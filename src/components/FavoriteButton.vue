@@ -17,43 +17,33 @@ const toggle = () => {
 </script>
 
 <template>
-  <button
-    class="favorite-button"
-    :class="{ 'is-favorite': isFav }"
-    @click="toggle"
-  >
-    <span class="fav-icon">{{ isFav ? '★' : '☆' }}</span>
-    <span class="fav-text">{{ isFav ? '已收藏' : '收藏' }}</span>
+  <button class="favorite-button" :class="{ active: isFav }" @click="toggle">
+    <el-icon><StarFilled v-if="isFav" /><Star v-else /></el-icon>
+    <span>{{ isFav ? '已收藏' : '收藏' }}</span>
   </button>
 </template>
 
 <style scoped>
 .favorite-button {
+  min-height: 42px;
+  padding: 0 20px;
+  border: 1px solid hsl(var(--primary));
+  border-radius: 12px;
+  background: white;
+  color: hsl(var(--primary));
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  padding: 8px 20px;
-  border: 1px solid hsl(var(--accent));
-  border-radius: calc(var(--radius) - 2px);
-  background: transparent;
-  color: hsl(var(--accent));
+  justify-content: center;
+  gap: 8px;
   font-size: 14px;
-  font-weight: 500;
+  font-weight: 950;
   cursor: pointer;
-  transition: all 0.2s;
+  transition: background 0.18s ease, color 0.18s ease;
 }
+
+.favorite-button.active,
 .favorite-button:hover {
-  background: hsl(var(--accent) / 0.1);
-}
-.favorite-button.is-favorite {
-  background: hsl(var(--accent));
-  color: hsl(var(--accent-foreground));
-  border-color: hsl(var(--accent));
-}
-.favorite-button.is-favorite:hover {
-  background: hsl(var(--accent) / 0.9);
-}
-.fav-icon {
-  font-size: 18px;
+  background: hsl(var(--primary));
+  color: white;
 }
 </style>

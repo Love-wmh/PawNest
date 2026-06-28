@@ -3,30 +3,41 @@ import { RouterLink, useRoute } from 'vue-router'
 
 const route = useRoute()
 
-const isActive = (path: string) => {
-  return route.path.endsWith(path)
-}
+const isActive = (path: string) => route.path.endsWith(path)
 </script>
 
 <template>
-  <div class="guide-view">
+  <div class="guide-view page-shell">
+    <section class="guide-hero">
+      <div>
+        <span>Education</span>
+        <h1>养宠指南</h1>
+        <p>把护理、饮食和日常观察整理成清晰的知识页，方便随时查阅。</p>
+      </div>
+      <img src="https://images.unsplash.com/photo-1601758124510-52d02ddb7cbd?w=520&h=320&fit=crop" alt="养宠指南" />
+    </section>
+
     <div class="guide-container">
-      <!-- 左侧导航 -->
       <aside class="guide-sidebar">
         <div class="sidebar-title">知识分类</div>
         <nav class="guide-nav">
           <RouterLink to="/guide/care" :class="{ active: isActive('/care') }">
-            <span class="nav-label">护理指南</span>
-            <span class="nav-desc">日常护理 · 健康监测 · 应急处理</span>
+            <el-icon><FirstAidKit /></el-icon>
+            <span>
+              <strong>护理指南</strong>
+              <small>日常护理、健康监测、应急处理</small>
+            </span>
           </RouterLink>
           <RouterLink to="/guide/food" :class="{ active: isActive('/food') }">
-            <span class="nav-label">饮食建议</span>
-            <span class="nav-desc">营养搭配 · 喂食方案 · 食材选择</span>
+            <el-icon><Food /></el-icon>
+            <span>
+              <strong>饮食建议</strong>
+              <small>营养搭配、喂食方案、食材选择</small>
+            </span>
           </RouterLink>
         </nav>
       </aside>
 
-      <!-- 右侧内容 -->
       <main class="guide-content">
         <router-view />
       </main>
@@ -35,131 +46,161 @@ const isActive = (path: string) => {
 </template>
 
 <style scoped>
-.guide-view {
-  padding: 40px 24px 64px;
-  max-width: 1200px;
-  margin: 0 auto;
+.guide-hero {
+  min-height: 220px;
+  margin-bottom: 24px;
+  overflow: hidden;
+  border-radius: 16px;
+  background: hsl(var(--primary));
+  color: white;
+  display: grid;
+  grid-template-columns: 1fr 360px;
 }
 
-.guide-header {
-  margin-bottom: 32px;
-  padding-bottom: 24px;
-  border-bottom: 1px solid hsl(var(--border));
+.guide-hero div {
+  padding: 38px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
 }
-.guide-header h1 {
-  font-size: 28px;
-  font-weight: 700;
-  color: hsl(var(--foreground));
-  margin-bottom: 8px;
-  letter-spacing: -0.01em;
+
+.guide-hero span {
+  color: hsl(var(--accent));
+  font-size: 12px;
+  font-weight: 950;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
 }
-.guide-header p {
-  font-size: 15px;
-  color: hsl(var(--muted-foreground));
-  line-height: 1.6;
-  max-width: 720px;
+
+.guide-hero h1 {
+  margin-top: 6px;
+  font-size: 38px;
+  font-weight: 950;
+}
+
+.guide-hero p {
+  max-width: 560px;
+  margin-top: 10px;
+  color: rgb(255 255 255 / 0.86);
+  line-height: 1.7;
+}
+
+.guide-hero img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
 
 .guide-container {
   display: grid;
-  grid-template-columns: 240px 1fr;
-  gap: 40px;
+  grid-template-columns: 300px minmax(0, 1fr);
+  gap: 24px;
   align-items: start;
 }
 
-/* 左侧导航 */
 .guide-sidebar {
   position: sticky;
-  top: 88px;
+  top: 132px;
+  padding: 18px;
+  border: 1px solid hsl(var(--border));
+  border-radius: 16px;
+  background: white;
+  box-shadow: 0 12px 30px rgb(27 54 96 / 0.08);
 }
+
 .sidebar-title {
-  font-size: 13px;
-  font-weight: 600;
-  color: hsl(var(--muted-foreground));
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
   margin-bottom: 12px;
-  padding: 0 12px;
+  color: hsl(var(--muted-foreground));
+  font-size: 12px;
+  font-weight: 950;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
 }
+
 .guide-nav {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-  margin-bottom: 24px;
+  display: grid;
+  gap: 10px;
 }
+
 .guide-nav a {
+  padding: 14px;
+  border-radius: 14px;
+  background: hsl(var(--background));
+  color: hsl(var(--foreground));
   display: flex;
-  flex-direction: column;
-  gap: 2px;
-  padding: 12px 14px;
-  border-radius: 8px;
-  text-decoration: none;
-  color: hsl(var(--muted-foreground));
-  font-size: 14px;
-  border-left: 2px solid transparent;
-  transition: all 0.15s;
+  gap: 12px;
+  align-items: center;
+  transition: background 0.18s ease, color 0.18s ease;
 }
+
+.guide-nav a.active,
 .guide-nav a:hover {
-  background: hsl(var(--accent) / 0.5);
-  color: hsl(var(--foreground));
+  background: hsl(var(--primary));
+  color: white;
 }
-.guide-nav a.active {
-  background: hsl(var(--accent) / 0.6);
-  color: hsl(var(--foreground));
-  border-left-color: hsl(var(--primary));
-  font-weight: 600;
+
+.guide-nav .el-icon {
+  width: 42px;
+  height: 42px;
+  flex: 0 0 42px;
+  border-radius: 50%;
+  background: white;
+  color: hsl(var(--primary));
+  font-size: 22px;
 }
-.nav-label {
+
+.guide-nav span {
+  display: grid;
+  gap: 3px;
+}
+
+.guide-nav strong {
   font-size: 15px;
-  font-weight: 600;
-  color: inherit;
-}
-.nav-desc {
-  font-size: 12px;
-  color: hsl(var(--muted-foreground));
-  font-weight: 400;
+  font-weight: 950;
 }
 
-/* 侧边提示 */
-.sidebar-tip {
-  background: hsl(var(--accent) / 0.4);
-  border-radius: 8px;
-  padding: 14px 16px;
-}
-.tip-label {
-  font-size: 13px;
-  font-weight: 600;
-  color: hsl(var(--foreground));
-  margin-bottom: 6px;
-}
-.sidebar-tip p {
+.guide-nav small {
+  color: currentColor;
+  opacity: 0.72;
   font-size: 12px;
-  line-height: 1.6;
-  color: hsl(var(--muted-foreground));
-  margin: 0;
+  line-height: 1.45;
 }
 
-/* 右侧内容 */
 .guide-content {
-  min-height: 400px;
+  min-width: 0;
+  padding: 24px;
+  border: 1px solid hsl(var(--border));
+  border-radius: 16px;
+  background: white;
+  box-shadow: 0 12px 30px rgb(27 54 96 / 0.08);
 }
 
-@media (max-width: 768px) {
-  .guide-view {
-    padding: 24px 16px 48px;
-  }
+@media (max-width: 900px) {
+  .guide-hero,
   .guide-container {
     grid-template-columns: 1fr;
-    gap: 24px;
   }
+
+  .guide-hero img {
+    max-height: 220px;
+  }
+
   .guide-sidebar {
     position: static;
   }
-  .guide-nav {
-    flex-direction: row;
+}
+
+@media (max-width: 560px) {
+  .guide-hero div {
+    padding: 28px 22px;
   }
-  .guide-nav a {
-    flex: 1;
+
+  .guide-hero h1 {
+    font-size: 30px;
+  }
+
+  .guide-content {
+    padding: 18px;
   }
 }
 </style>

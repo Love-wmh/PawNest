@@ -6,6 +6,13 @@ import BaseSection from '@/components/BaseSection.vue'
 
 const appointmentStore = useAppointmentStore()
 
+const services = [
+  { title: '宠物洗护', desc: '基础清洁、毛发护理、耳部清洁', icon: 'Scissor' },
+  { title: '宠物美容', desc: '造型修剪、指甲护理、整体整理', icon: 'MagicStick' },
+  { title: '宠物寄养', desc: '日间看护、短期寄养、状态记录', icon: 'House' },
+  { title: '健康咨询', desc: '日常护理建议与异常情况判断', icon: 'FirstAidKit' }
+]
+
 const handleDelete = (id: number) => {
   appointmentStore.removeAppointment(id)
 }
@@ -16,230 +23,272 @@ onMounted(() => {
 </script>
 
 <template>
-  <div class="appointment-view">
-    <div class="appointment-container">
-      <!-- 左侧说明 -->
-      <div class="info-card">
-        <h2 class="info-title">宠物服务预约</h2>
-        <p class="info-desc">为您的爱宠预约专业贴心的服务</p>
-        <div class="info-features">
-          <div class="feature-item">
-            <el-icon class="feature-icon" :size="28"><Scissor /></el-icon>
+  <div class="appointment-view page-shell">
+    <section class="appointment-hero">
+      <div class="hero-copy">
+        <span>Services</span>
+        <h1>把服务预约做得更直接</h1>
+        <p>洗护、美容、寄养和健康咨询集中在一个清爽页面里，提交后记录会留在本页。</p>
+      </div>
+      <div class="hero-image">
+        <img src="https://images.unsplash.com/photo-1516734212186-a967f81ad0d7?w=760&h=460&fit=crop" alt="宠物服务预约" />
+      </div>
+    </section>
+
+    <section class="appointment-layout">
+      <aside class="service-panel">
+        <h2>可预约服务</h2>
+        <div class="service-list">
+          <div v-for="item in services" :key="item.title" class="service-item">
+            <el-icon>
+              <component :is="item.icon" />
+            </el-icon>
             <div>
-              <h4>宠物洗护</h4>
-              <p>专业清洁护理，让爱宠焕然一新</p>
-            </div>
-          </div>
-          <div class="feature-item">
-            <el-icon class="feature-icon" :size="28"><Present /></el-icon>
-            <div>
-              <h4>宠物美容</h4>
-              <p>时尚造型设计，展现宠物魅力</p>
-            </div>
-          </div>
-          <div class="feature-item">
-            <el-icon class="feature-icon" :size="28"><House /></el-icon>
-            <div>
-              <h4>宠物寄养</h4>
-              <p>24小时贴心照料，安心出行</p>
-            </div>
-          </div>
-          <div class="feature-item">
-            <el-icon class="feature-icon" :size="28"><FirstAidKit /></el-icon>
-            <div>
-              <h4>健康咨询</h4>
-              <p>专业兽医在线解答健康问题</p>
+              <strong>{{ item.title }}</strong>
+              <span>{{ item.desc }}</span>
             </div>
           </div>
         </div>
-      </div>
+      </aside>
 
-      <!-- 右侧表单 -->
-      <div class="form-wrapper">
-        <AppointmentForm />
-      </div>
-    </div>
+      <AppointmentForm />
+    </section>
 
-    <!-- 预约记录 -->
-    <BaseSection
-      v-if="appointmentStore.appointments.length > 0"
-      title="我的预约"
-      subtitle="查看您的预约记录"
-    >
+    <BaseSection v-if="appointmentStore.appointments.length > 0" title="我的预约" subtitle="已提交的本地预约记录">
       <div class="record-list">
-        <div
-          v-for="apt in appointmentStore.appointments"
-          :key="apt.id"
-          class="record-card"
-        >
-          <div class="record-header">
-            <h4>{{ apt.petName }}</h4>
-            <el-button type="danger" size="small" text @click="handleDelete(apt.id)">
-              删除
-            </el-button>
+        <article v-for="apt in appointmentStore.appointments" :key="apt.id" class="record-card">
+          <div class="record-top">
+            <div>
+              <span>{{ apt.serviceType }}</span>
+              <h3>{{ apt.petName }}</h3>
+            </div>
+            <button @click="handleDelete(apt.id)">删除</button>
           </div>
-          <div class="record-body">
-            <div class="record-item">
-              <span class="label">宠物类型</span>
-              <span class="value">{{ apt.petType }}</span>
+          <dl>
+            <div>
+              <dt>宠物类型</dt>
+              <dd>{{ apt.petType }}</dd>
             </div>
-            <div class="record-item">
-              <span class="label">服务类型</span>
-              <span class="value">{{ apt.serviceType }}</span>
+            <div>
+              <dt>预约日期</dt>
+              <dd>{{ apt.date }}</dd>
             </div>
-            <div class="record-item">
-              <span class="label">预约日期</span>
-              <span class="value">{{ apt.date }}</span>
+            <div>
+              <dt>联系电话</dt>
+              <dd>{{ apt.phone }}</dd>
             </div>
-            <div class="record-item">
-              <span class="label">联系电话</span>
-              <span class="value">{{ apt.phone }}</span>
+            <div v-if="apt.remark">
+              <dt>备注</dt>
+              <dd>{{ apt.remark }}</dd>
             </div>
-            <div class="record-item" v-if="apt.remark">
-              <span class="label">备注</span>
-              <span class="value">{{ apt.remark }}</span>
-            </div>
-          </div>
-          <div class="record-footer">
-            <span class="create-time">提交时间：{{ apt.createTime }}</span>
-          </div>
-        </div>
+          </dl>
+          <p>提交时间：{{ apt.createTime }}</p>
+        </article>
       </div>
     </BaseSection>
   </div>
 </template>
 
 <style scoped>
-.appointment-view {
-  padding: 40px 24px;
-  max-width: 1200px;
-  margin: 0 auto;
-}
-
-.appointment-container {
+.appointment-hero {
+  min-height: 260px;
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 32px;
-  margin-bottom: 48px;
+  grid-template-columns: 0.9fr 1fr;
+  overflow: hidden;
+  border-radius: 16px;
+  background: hsl(var(--primary));
+  color: white;
 }
 
-/* 左侧说明 */
-.info-card {
-  background: hsl(var(--primary));
-  border-radius: var(--radius);
-  padding: 40px;
-  color: hsl(var(--primary-foreground));
-}
-.info-title {
-  font-size: 28px;
-  font-weight: 700;
-  margin-bottom: 12px;
-}
-.info-desc {
-  font-size: 15px;
-  opacity: 0.9;
-  margin-bottom: 32px;
-}
-.info-features {
+.hero-copy {
+  padding: 44px;
   display: flex;
   flex-direction: column;
-  gap: 20px;
-}
-.feature-item {
-  display: flex;
-  gap: 16px;
-  align-items: flex-start;
-}
-.feature-icon {
-  font-size: 28px;
-  flex-shrink: 0;
-}
-.feature-item h4 {
-  font-size: 16px;
-  font-weight: 600;
-  margin-bottom: 4px;
-}
-.feature-item p {
-  font-size: 13px;
-  opacity: 0.85;
+  justify-content: center;
 }
 
-/* 右侧表单 */
-.form-wrapper {
-  background: hsl(var(--card));
-  border-radius: var(--radius);
-  padding: 32px;
+.hero-copy span {
+  color: hsl(var(--accent));
+  font-size: 12px;
+  font-weight: 950;
+  text-transform: uppercase;
+}
+
+.hero-copy h1 {
+  margin-top: 8px;
+  font-size: 38px;
+  line-height: 1.12;
+  font-weight: 950;
+}
+
+.hero-copy p {
+  margin-top: 14px;
+  max-width: 420px;
+  color: rgb(255 255 255 / 0.86);
+  line-height: 1.7;
+}
+
+.hero-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.appointment-layout {
+  margin-top: 28px;
+  display: grid;
+  grid-template-columns: 360px minmax(0, 1fr);
+  gap: 24px;
+  align-items: start;
+}
+
+.service-panel {
+  position: sticky;
+  top: 134px;
+  padding: 24px;
+  background: white;
   border: 1px solid hsl(var(--border));
-  box-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+  border-radius: 16px;
+  box-shadow: 0 12px 30px rgb(27 54 96 / 0.08);
 }
 
-/* 预约记录 */
+.service-panel h2 {
+  font-size: 22px;
+  font-weight: 950;
+  margin-bottom: 18px;
+}
+
+.service-list {
+  display: grid;
+  gap: 12px;
+}
+
+.service-item {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  padding: 14px;
+  border-radius: 14px;
+  background: hsl(var(--background));
+}
+
+.service-item .el-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: hsl(var(--secondary));
+  color: hsl(var(--primary));
+  font-size: 22px;
+}
+
+.service-item div {
+  display: grid;
+  gap: 3px;
+}
+
+.service-item strong {
+  font-size: 15px;
+  font-weight: 950;
+}
+
+.service-item span {
+  color: hsl(var(--muted-foreground));
+  font-size: 13px;
+}
+
 .record-list {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 20px;
-}
-.record-card {
-  background: hsl(var(--card));
-  border-radius: var(--radius);
-  padding: 20px;
-  border: 1px solid hsl(var(--border));
-  box-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.05);
-  transition: all 0.2s;
-}
-.record-card:hover {
-  box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
-}
-.record-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 16px;
-  padding-bottom: 12px;
-  border-bottom: 1px solid hsl(var(--border));
-}
-.record-header h4 {
-  font-size: 18px;
-  font-weight: 600;
-  color: hsl(var(--foreground));
-}
-.record-body {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 12px;
-  margin-bottom: 16px;
-}
-.record-item {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-}
-.record-item .label {
-  font-size: 12px;
-  color: hsl(var(--muted-foreground));
-}
-.record-item .value {
-  font-size: 14px;
-  color: hsl(var(--foreground));
-  font-weight: 500;
-}
-.record-footer {
-  padding-top: 12px;
-  border-top: 1px solid hsl(var(--border));
-}
-.create-time {
-  font-size: 12px;
-  color: hsl(var(--muted-foreground));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
 }
 
-@media (max-width: 768px) {
-  .appointment-container {
+.record-card {
+  padding: 20px;
+  border-radius: 16px;
+  background: white;
+  border: 1px solid hsl(var(--border));
+  box-shadow: 0 10px 24px rgb(27 54 96 / 0.07);
+}
+
+.record-top {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.record-top span {
+  color: hsl(var(--primary));
+  font-size: 12px;
+  font-weight: 950;
+}
+
+.record-top h3 {
+  margin-top: 3px;
+  font-size: 22px;
+  font-weight: 950;
+}
+
+.record-top button {
+  height: 34px;
+  padding: 0 14px;
+  border: 1px solid hsl(var(--border));
+  border-radius: 999px;
+  background: white;
+  color: hsl(var(--destructive));
+  font-weight: 800;
+  cursor: pointer;
+}
+
+dl {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+dt {
+  color: hsl(var(--muted-foreground));
+  font-size: 12px;
+}
+
+dd {
+  margin-top: 3px;
+  color: hsl(var(--foreground));
+  font-size: 14px;
+  font-weight: 800;
+}
+
+.record-card p {
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px solid hsl(var(--border));
+  color: hsl(var(--muted-foreground));
+  font-size: 12px;
+}
+
+@media (max-width: 900px) {
+  .appointment-hero,
+  .appointment-layout {
     grid-template-columns: 1fr;
   }
-  .record-list {
-    grid-template-columns: 1fr;
+
+  .service-panel {
+    position: static;
   }
-  .record-body {
+}
+
+@media (max-width: 640px) {
+  .hero-copy {
+    padding: 30px 24px;
+  }
+
+  .hero-copy h1 {
+    font-size: 30px;
+  }
+
+  .record-list,
+  dl {
     grid-template-columns: 1fr;
   }
 }

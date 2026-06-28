@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ref, computed, onMounted } from 'vue'
+import { computed, onMounted } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { usePetStore } from '@/stores/petStore'
 import FavoriteButton from '@/components/FavoriteButton.vue'
@@ -10,32 +10,25 @@ const route = useRoute()
 const router = useRouter()
 const petStore = usePetStore()
 
-// 获取当前宠物ID
 const petId = computed(() => Number(route.params.id))
-
-// 获取当前宠物信息
 const currentItem = computed(() => petStore.getItemById(petId.value))
 
-// 是否已收藏
 const isFavorite = computed({
   get: () => petStore.isFavorite(petId.value),
   set: () => petStore.toggleFavorite(petId.value)
 })
 
-// 相关推荐
 const relatedItems = computed(() => {
   if (!currentItem.value) return []
   return petStore.items
-    .filter(item => item.id !== petId.value && item.category === currentItem.value.category)
-    .slice(0, 3)
+    .filter(item => item.id !== petId.value && item.category === currentItem.value?.category)
+    .slice(0, 4)
 })
 
-// 返回列表
 const goBack = () => {
   router.push('/home')
 }
 
-// 页面加载
 onMounted(() => {
   if (!currentItem.value) {
     console.warn('未找到对应的宠物信息')
@@ -44,194 +37,204 @@ onMounted(() => {
 </script>
 
 <template>
-  <div class="pet-detail-view">
-    <div class="detail-container" v-if="currentItem">
-      <!-- 返回按钮 -->
-      <el-button class="back-btn" @click="goBack">
+  <div class="pet-detail-view page-shell">
+    <template v-if="currentItem">
+      <button class="back-link" @click="goBack">
         <el-icon><ArrowLeft /></el-icon>
         返回首页
-      </el-button>
+      </button>
 
-      <!-- 详情卡片 -->
-      <div class="detail-card">
+      <section class="detail-card">
         <div class="detail-image">
           <img :src="currentItem.image" :alt="currentItem.name" />
-          <span class="detail-type-badge">{{ currentItem.type }}</span>
         </div>
         <div class="detail-info">
-          <h1 class="detail-title">{{ currentItem.name }}</h1>
-          <div class="detail-tags">
-            <el-tag
-              v-for="tag in currentItem.tags"
-              :key="tag"
-              :type="tag === '热销' || tag === '推荐' ? 'warning' : 'info'"
-              class="detail-tag"
-            >
-              {{ tag }}
-            </el-tag>
+          <span class="type-pill">{{ currentItem.type }}</span>
+          <h1>{{ currentItem.name }}</h1>
+          <p>{{ currentItem.description }}</p>
+
+          <div class="tag-row">
+            <span v-for="tag in currentItem.tags" :key="tag">{{ tag }}</span>
           </div>
-          <p class="detail-desc">{{ currentItem.description }}</p>
-          <div class="detail-price">
-            <span class="price-label">价格</span>
-            <span class="price-value">¥{{ currentItem.price }}</span>
+
+          <div class="price-box">
+            <span>参考价格</span>
+            <strong>¥{{ currentItem.price }}</strong>
           </div>
+
           <div class="detail-actions">
             <FavoriteButton v-model="isFavorite" />
-            <el-button type="primary" size="large" @click="router.push('/appointment')">
-              立即预约
-            </el-button>
+            <button class="blue-button" @click="router.push('/appointment')">
+              {{ currentItem.type === '服务' ? '立即预约' : '咨询购买' }}
+            </button>
           </div>
         </div>
-      </div>
+      </section>
 
-      <!-- 相关推荐 -->
-      <BaseSection
-        v-if="relatedItems.length > 0"
-        title="相关推荐"
-        subtitle="您可能还喜欢这些"
-      >
+      <BaseSection v-if="relatedItems.length > 0" title="相关推荐" subtitle="同分类下的其他内容">
         <div class="related-grid">
-          <PetCard
-            v-for="item in relatedItems"
-            :key="item.id"
-            :item="item"
-          />
+          <PetCard v-for="item in relatedItems" :key="item.id" :item="item" />
         </div>
       </BaseSection>
-    </div>
+    </template>
 
-    <!-- 未找到 -->
-    <div class="not-found" v-else>
-      <el-empty description="未找到该宠物信息">
-        <el-button type="primary" @click="goBack">返回首页</el-button>
+    <div class="not-found surface" v-else>
+      <el-empty description="未找到该内容">
+        <button class="blue-button" @click="goBack">返回首页</button>
       </el-empty>
     </div>
   </div>
 </template>
 
 <style scoped>
-.pet-detail-view {
-  padding: 24px;
-  max-width: 1200px;
-  margin: 0 auto;
-}
-
-.back-btn {
-  margin-bottom: 24px;
+.back-link {
+  height: 38px;
+  margin-bottom: 18px;
+  padding: 0 14px;
+  border: 1px solid hsl(var(--border));
+  border-radius: 999px;
+  background: white;
+  color: hsl(var(--primary));
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 900;
+  cursor: pointer;
 }
 
 .detail-card {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 40px;
-  background: hsl(var(--card));
-  border-radius: var(--radius);
+  grid-template-columns: minmax(320px, 0.95fr) minmax(0, 1fr);
   overflow: hidden;
+  background: white;
   border: 1px solid hsl(var(--border));
-  margin-bottom: 48px;
-  box-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+  border-radius: 18px;
+  box-shadow: 0 16px 36px rgb(27 54 96 / 0.1);
 }
 
 .detail-image {
-  position: relative;
-  height: 100%;
-  min-height: 400px;
+  min-height: 480px;
+  background: hsl(var(--muted));
 }
+
 .detail-image img {
   width: 100%;
   height: 100%;
   object-fit: cover;
-}
-.detail-type-badge {
-  position: absolute;
-  top: 20px;
-  right: 20px;
-  background: hsl(var(--primary));
-  color: hsl(var(--primary-foreground));
-  padding: 6px 16px;
-  border-radius: calc(var(--radius) - 2px);
-  font-size: 14px;
-  font-weight: 600;
-  box-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+  display: block;
 }
 
 .detail-info {
-  padding: 40px 40px 40px 0;
+  padding: 46px;
   display: flex;
   flex-direction: column;
   justify-content: center;
 }
-.detail-title {
-  font-size: 32px;
-  font-weight: 700;
-  color: hsl(var(--foreground));
-  margin-bottom: 16px;
+
+.type-pill {
+  width: fit-content;
+  padding: 7px 12px;
+  border-radius: 999px;
+  background: hsl(var(--secondary));
+  color: hsl(var(--primary));
+  font-size: 12px;
+  font-weight: 950;
 }
-.detail-tags {
+
+.detail-info h1 {
+  margin-top: 16px;
+  font-size: 40px;
+  line-height: 1.12;
+  font-weight: 950;
+}
+
+.detail-info p {
+  margin-top: 16px;
+  color: hsl(var(--muted-foreground));
+  font-size: 16px;
+  line-height: 1.8;
+}
+
+.tag-row {
+  margin-top: 22px;
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
-  margin-bottom: 20px;
 }
-.detail-desc {
-  font-size: 16px;
-  line-height: 1.8;
-  color: hsl(var(--muted-foreground));
-  margin-bottom: 24px;
+
+.tag-row span {
+  padding: 6px 11px;
+  border-radius: 999px;
+  background: hsl(var(--background));
+  color: hsl(var(--foreground));
+  font-size: 12px;
+  font-weight: 900;
 }
-.detail-price {
+
+.price-box {
+  margin-top: 28px;
+  padding: 18px;
+  border-radius: 16px;
+  background: hsl(var(--background));
   display: flex;
-  align-items: baseline;
-  gap: 12px;
-  margin-bottom: 32px;
-}
-.price-label {
-  font-size: 14px;
-  color: hsl(var(--muted-foreground));
-}
-.price-value {
-  font-size: 36px;
-  font-weight: 700;
-  color: hsl(var(--accent));
-}
-.detail-actions {
-  display: flex;
-  gap: 16px;
   align-items: center;
+  justify-content: space-between;
+}
+
+.price-box span {
+  color: hsl(var(--muted-foreground));
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.price-box strong {
+  color: hsl(var(--primary));
+  font-size: 34px;
+  line-height: 1;
+}
+
+.detail-actions {
+  margin-top: 24px;
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
 }
 
 .related-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 24px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 20px;
 }
 
 .not-found {
-  padding: 80px 24px;
-  text-align: center;
+  padding: 60px 24px;
 }
 
-@media (max-width: 768px) {
+@media (max-width: 900px) {
   .detail-card {
     grid-template-columns: 1fr;
   }
+
   .detail-image {
-    min-height: 250px;
+    min-height: 320px;
   }
+
+  .related-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 560px) {
   .detail-info {
-    padding: 24px;
+    padding: 28px;
   }
-  .detail-title {
-    font-size: 24px;
+
+  .detail-info h1 {
+    font-size: 30px;
   }
-  .price-value {
-    font-size: 28px;
-  }
+
   .related-grid {
     grid-template-columns: 1fr;
-  }
-  .detail-actions {
-    flex-direction: column;
   }
 }
 </style>
