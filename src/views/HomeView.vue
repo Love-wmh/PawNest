@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ref, computed, watch, onMounted } from 'vue'
+import { ref, computed, watch, onMounted, nextTick } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { usePetStore } from '@/stores/petStore'
 import PetCard from '@/components/PetCard.vue'
@@ -17,6 +17,9 @@ const route = useRoute()
 
 const keyword = ref('')
 const activeCategory = ref('all')
+const productsSection = ref<HTMLElement | null>(null)
+const topSection = ref<HTMLElement | null>(null)
+const guideSection = ref<HTMLElement | null>(null)
 
 const categories: CategoryItem[] = [
   {
@@ -65,15 +68,50 @@ const serviceItems = computed(() => petStore.services.slice(0, 4))
 
 const setCategory = (category: string) => {
   activeCategory.value = category
+  nextTick(() => {
+    productsSection.value?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+  })
+}
+
+const scrollToProducts = () => {
+  nextTick(() => {
+    productsSection.value?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+  })
+}
+
+const scrollToTop = () => {
+  nextTick(() => {
+    topSection.value?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+  })
+}
+
+const scrollToGuide = () => {
+  nextTick(() => {
+    guideSection.value?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+  })
 }
 
 watch(
   () => route.query,
   query => {
     if (typeof query.q === 'string') keyword.value = query.q
-    if (typeof query.category === 'string') activeCategory.value = query.category
+    if (typeof query.category === 'string') {
+      activeCategory.value = query.category
+      scrollToProducts()
+    } else {
+      activeCategory.value = 'all'
+    }
   },
   { immediate: true }
+)
+
+watch(
+  () => route.hash,
+  hash => {
+    if (hash === '#products') scrollToProducts()
+    if (hash === '#top') scrollToTop()
+    if (hash === '#guide') scrollToGuide()
+  }
 )
 
 onMounted(() => {
@@ -83,7 +121,7 @@ onMounted(() => {
 
 <template>
   <div class="home-view">
-    <section class="hero container">
+    <section id="top" ref="topSection" class="hero container">
       <div class="hero-copy">
         <span class="eyebrow">Pet supplies and care</span>
         <h1>给爱宠的日常，一站配齐</h1>
@@ -147,7 +185,7 @@ onMounted(() => {
       </el-input>
     </section>
 
-    <div class="home-section container">
+    <div id="products" ref="productsSection" class="home-section container">
       <BaseSection title="精选用品与服务">
         <div v-if="filteredItems.length > 0" class="product-grid">
           <PetCard v-for="item in filteredItems" :key="item.id" :item="item" />
@@ -164,6 +202,22 @@ onMounted(() => {
             <span>{{ item.name }}</span>
             <strong>¥{{ item.price }} 起</strong>
           </button>
+        </div>
+      </BaseSection>
+    </div>
+
+    <div id="guide" ref="guideSection" class="home-section container">
+      <BaseSection title="养宠指南">
+        <div class="guide-entry">
+          <div>
+            <span>Care guide</span>
+            <h2>把护理和饮食知识放在手边</h2>
+            <p>查看日常护理、健康监测、科学喂养和食材选择，让每一次照顾都有章法。</p>
+          </div>
+          <div class="guide-actions">
+            <button class="blue-button" @click="router.push('/guide/care')">护理指南</button>
+            <button class="ghost-button" @click="router.push('/guide/food')">饮食建议</button>
+          </div>
         </div>
       </BaseSection>
     </div>
@@ -184,6 +238,7 @@ onMounted(() => {
   border-radius: 12px;
   background: linear-gradient(90deg, hsl(var(--primary)) 0%, hsl(224 76% 39%) 100%);
   color: white;
+  scroll-margin-top: 132px;
 }
 
 .hero-copy {
@@ -389,6 +444,47 @@ onMounted(() => {
 
 .home-section {
   margin-top: 6px;
+  scroll-margin-top: 132px;
+}
+
+.guide-entry {
+  padding: 28px;
+  border: 1px solid hsl(var(--border));
+  border-radius: 16px;
+  background: white;
+  box-shadow: 0 10px 24px rgb(27 54 96 / 0.07);
+  display: flex;
+  justify-content: space-between;
+  gap: 24px;
+  align-items: center;
+}
+
+.guide-entry span {
+  color: hsl(var(--primary));
+  font-size: 12px;
+  font-weight: 950;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.guide-entry h2 {
+  margin-top: 5px;
+  font-size: 25px;
+  font-weight: 950;
+}
+
+.guide-entry p {
+  max-width: 620px;
+  margin-top: 8px;
+  color: hsl(var(--muted-foreground));
+  line-height: 1.7;
+}
+
+.guide-actions {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  justify-content: flex-end;
 }
 
 .product-grid {
@@ -472,6 +568,15 @@ onMounted(() => {
   .product-grid,
   .service-grid {
     grid-template-columns: 1fr;
+  }
+
+  .guide-entry {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .guide-actions {
+    justify-content: flex-start;
   }
 
   .hello-card {

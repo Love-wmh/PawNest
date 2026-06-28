@@ -44,13 +44,13 @@ const submitSearch = () => {
 
     <nav class="category-nav">
       <div class="nav-inner">
-        <RouterLink to="/home" :class="{ active: isActive('/home') }">首页</RouterLink>
-        <RouterLink to="/home?category=food">食品</RouterLink>
-        <RouterLink to="/home?category=toy">玩具</RouterLink>
-        <RouterLink to="/home?category=nest">窝垫</RouterLink>
-        <RouterLink to="/home?category=accessory">配饰</RouterLink>
-        <RouterLink to="/appointment" :class="{ active: isActive('/appointment') }">服务</RouterLink>
-        <RouterLink to="/guide" :class="{ active: isActive('/guide') }">养宠指南</RouterLink>
+        <RouterLink to="/home#top" :class="{ active: isActive('/home') }">首页</RouterLink>
+        <RouterLink to="/home?category=food#products">食品</RouterLink>
+        <RouterLink to="/home?category=toy#products">玩具</RouterLink>
+        <RouterLink to="/home?category=nest#products">窝垫</RouterLink>
+        <RouterLink to="/home?category=accessory#products">配饰</RouterLink>
+        <RouterLink to="/home?category=service#products">服务</RouterLink>
+        <RouterLink to="/home#guide">养宠指南</RouterLink>
       </div>
     </nav>
   </header>
