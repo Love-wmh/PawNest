@@ -83,11 +83,6 @@ onMounted(() => {
 
 <template>
   <div class="home-view">
-    <section class="notice-bar container">
-      <span>今日服务状态稳定</span>
-      <strong>支持用品选购、收藏清单与到店服务预约</strong>
-    </section>
-
     <section class="hero container">
       <div class="hero-copy">
         <span class="eyebrow">Pet supplies and care</span>
@@ -152,22 +147,26 @@ onMounted(() => {
       </el-input>
     </section>
 
-    <BaseSection class="container" title="精选用品与服务" subtitle="按截图风格重组为更利落的商品流">
-      <div v-if="filteredItems.length > 0" class="product-grid">
-        <PetCard v-for="item in filteredItems" :key="item.id" :item="item" />
-      </div>
-      <el-empty v-else description="没有找到相关内容" />
-    </BaseSection>
+    <div class="home-section container">
+      <BaseSection title="精选用品与服务">
+        <div v-if="filteredItems.length > 0" class="product-grid">
+          <PetCard v-for="item in filteredItems" :key="item.id" :item="item" />
+        </div>
+        <el-empty v-else description="没有找到相关内容" />
+      </BaseSection>
+    </div>
 
-    <BaseSection class="container" title="常用服务" subtitle="高频预约入口">
-      <div class="service-grid">
-        <button v-for="item in serviceItems" :key="item.id" class="service-card" @click="router.push(`/pet/${item.id}`)">
-          <img :src="item.image" :alt="item.name" />
-          <span>{{ item.name }}</span>
-          <strong>¥{{ item.price }} 起</strong>
-        </button>
-      </div>
-    </BaseSection>
+    <div class="home-section container">
+      <BaseSection title="常用服务">
+        <div class="service-grid">
+          <button v-for="item in serviceItems" :key="item.id" class="service-card" @click="router.push(`/pet/${item.id}`)">
+            <img :src="item.image" :alt="item.name" />
+            <span>{{ item.name }}</span>
+            <strong>¥{{ item.price }} 起</strong>
+          </button>
+        </div>
+      </BaseSection>
+    </div>
   </div>
 </template>
 
@@ -176,25 +175,8 @@ onMounted(() => {
   padding-bottom: 24px;
 }
 
-.notice-bar {
-  height: 34px;
-  margin-top: 16px;
-  border-radius: 8px;
-  background: hsl(91 82% 84%);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 10px;
-  color: hsl(var(--foreground));
-  font-size: 14px;
-}
-
-.notice-bar span {
-  font-weight: 900;
-}
-
 .hero {
-  margin-top: 16px;
+  margin-top: 24px;
   min-height: 296px;
   display: grid;
   grid-template-columns: 0.9fr 1.35fr;
@@ -405,6 +387,10 @@ onMounted(() => {
   font-size: 13px;
 }
 
+.home-section {
+  margin-top: 6px;
+}
+
 .product-grid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -473,15 +459,6 @@ onMounted(() => {
 }
 
 @media (max-width: 640px) {
-  .notice-bar {
-    height: auto;
-    min-height: 34px;
-    padding: 8px 12px;
-    flex-direction: column;
-    gap: 2px;
-    text-align: center;
-  }
-
   .hero-copy {
     padding: 34px 24px;
   }
